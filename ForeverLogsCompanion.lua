@@ -209,7 +209,11 @@ local function blockedContentKind(zoneName)
   return nil
 end
 
-local function isMonitored(zoneName)
+local function isMonitored(zoneName, instanceType)
+  if FLC.GERMAN_INSTANCE_ZONES[zoneName:lower()]
+      and instanceType ~= "party" and instanceType ~= "raid" then
+    return false
+  end
   return listState(zoneName) == true
 end
 
@@ -416,7 +420,7 @@ function FLC.check(isMainZoneChange)
   if zone == "" then return end
 
   if not enforceContentGate(zone) then
-    local monitored = isMonitored(zone)
+    local monitored = isMonitored(zone, instanceType)
     -- "Once per zone entry": leaving the zone ends the entry, so walking back
     -- in asks again.
     if not monitored and isMainZoneChange then FLC.popupShownForZone = nil end
@@ -471,7 +475,7 @@ frame:SetScript("OnEvent", function(_, event, arg1, arg2)
     -- Seed defaults the player has not configured. A removed zone is stored
     -- as false, so it stays removed across sessions.
     for zone, on in pairs(FLC.DEFAULT_ZONES) do
-      if db.monitored_zones[zone] == nil then db.monitored_zones[zone] = on end
+      if listState(zone) == nil then db.monitored_zones[zone] = on end
     end
     -- LibDBIcon position/visibility, same shape the other companions use.
     db.minimap_button = db.minimap_button or { hide = false, minimapPos = 200 }
