@@ -58,3 +58,55 @@ end
 FLC.OUTDOOR_RAID_ZONES = {
   ["the tainted scar"] = true,
 }
+
+-- German instance names from Map, AreaTable and the dungeon finder. Require
+-- an instance for these names because some also appear outside their portal.
+FLC.GERMAN_INSTANCE_ZONES = {}
+local isGermanClient = GetLocale() == "deDE"
+for _, name in ipairs({
+  -- Raids
+  "Geschmolzener Kern",
+  "Onyxias Hort",
+  "Pechschwingenhort",
+  "Ruinen von Ahn'Qiraj",
+  "Tempel von Ahn'Qiraj",
+  "Hyjalgipfel",
+  "Die Tiefengrabhügel", "Tiefengrabhügel",
+
+  -- 5-man dungeons
+  "Ragefireabgrund", "Flammenschlund", "Der Flammenschlund",
+  "Todesminen", "Die Todesminen",
+  "Höhlen des Wehklagens", "Die Höhlen des Wehklagens",
+  "Burg Shadowfang", "Burg Schattenfang",
+  "Blackfathom-Tiefe",
+  "Verlies von Stormwind", "Das Verlies",
+  "Kral von Razorfen", "Der Kral von Razorfen",
+  "Scharlachrotes Kloster", "Das Scharlachrote Kloster",
+  "Hügel von Razorfen", "Die Hügel von Razorfen",
+  "Versunkener Tempel", "Der Tempel von Atal'Hakkar",
+  "Blackrocktiefen", "Schwarzfelstiefen",
+  "Blackrockspitze", "Untere Blackrockspitze", "Obere Blackrockspitze",
+  "Untere Schwarzfelsspitze", "Obere Schwarzfelsspitze",
+  "Düsterbruch",
+
+  -- WoW Forever dungeons
+  "Dalaran", "Stadt Dalaran",
+  "Ausgrabungsstätte: Sumpfland", "Ausgrabungsstätte",
+  "Ruinen von Lordaeron", "Die Ruinen von Lordaeron",
+  "Die Halle der Thanen", "Halle der Thanen",
+}) do
+  FLC.GERMAN_INSTANCE_ZONES[name:lower()] = true
+  if isGermanClient then FLC.DEFAULT_ZONES[name] = true end
+end
+
+if isGermanClient then
+  -- German names for the existing zones that can be reported outdoors.
+  FLC.DEFAULT_ZONES["Kristalltal"] = true
+  FLC.DEFAULT_ZONES["Das Kristalltal"] = true
+  FLC.DEFAULT_ZONES["Faulende Narbe"] = true
+  FLC.DEFAULT_ZONES["Die Faulende Narbe"] = true
+  FLC.DEFAULT_ZONES["Hyjalkrater"] = true
+  FLC.DEFAULT_ZONES["Der Hyjalkrater"] = true
+end
+FLC.OUTDOOR_RAID_ZONES["faulende narbe"] = true
+FLC.OUTDOOR_RAID_ZONES["die faulende narbe"] = true
